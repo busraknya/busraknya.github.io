@@ -14,48 +14,57 @@ const i18n = {
     nav_contact:  'Contact',
 
     hero_badge:   'Available for opportunities',
-    hero_sub:     'Mobile, Web & Machine Learning developer focused on building scalable and clean systems.',
-    hero_cv:      '↓ Download CV',
-    scroll_hint:  'scroll',
+    hero_title:   'Software Engineer',
+    hero_sub_1:   'Building software products from idea to implementation.',
+    hero_sub_2:   'Experienced across different stages of product development, from user-facing applications to intelligent systems.',
+    cta_email:    'Email',
+    cta_github:   'GitHub',
+    cta_linkedin: 'LinkedIn',
 
-    about_title:  'Multi-domain engineer.\nOne clean codebase at a time.',
-    about_p1:     "I'm a software developer with a strong foundation across mobile, web, and machine learning disciplines. I care deeply about system design, code quality, and the kind of architecture decisions that scale.",
-    about_p2:     'My work spans native Android development with Kotlin and Jetpack Compose, frontend and backend web systems, and data-driven ML pipelines. I approach every project as an engineering problem — not just a feature list.',
+    about_title:  'Software Engineering Across Products and Platforms',
+    about_p1:     'I am a software engineer with a strong foundation across mobile, web, and data-driven systems. My passion lies in engineering robust applications that bridge backend reliability with seamless user interfaces.',
+    about_p2:     'My experience includes building production-ready Android apps using Kotlin and Jetpack Compose, crafting scalable full-stack web platforms, and implementing on-device Machine Learning models. I focus on clean system architecture, code maintainability, and testing.',
+    about_p3:     'I enjoy turning complex engineering problems into practical, user-centric software products, with a keen interest in the intersection of mobile platforms and smart backend systems.',
 
-    domain_mobile:      'Mobile Development',
-    domain_mobile_desc: 'Android · Kotlin · Jetpack Compose · MVVM · Room · Maps',
-    domain_web:         'Web Development',
-    domain_web_desc:    'HTML · CSS · JavaScript · REST APIs · Admin Systems',
-    domain_ml:          'Machine Learning',
-    domain_ml_desc:     'Python · Scikit-learn · Data Pipelines · Model Evaluation',
+    domain_mobile:      'Mobile Engineering',
+    domain_mobile_desc: 'Jetpack Compose · Clean Architecture · Hilt · Coroutines · TFLite',
+    domain_web:         'Full-Stack Web',
+    domain_web_desc:    'React · Next.js · Firebase · Node.js · REST APIs',
+    domain_ml:          'AI & Data Integration',
+    domain_ml_desc:     'Python · Scikit-learn · On-device ML · Data Processing',
 
-    projects_title: 'Selected Work',
+    projects_title: 'Featured Projects',
     filter_all:     'All',
     filter_mobile:  'Mobile',
     filter_web:     'Web',
     filter_ml:      'ML',
 
-    proj1_name: 'Travel Journal App',
-    proj1_desc: 'A native Android travel journal with location-based entries, interactive maps, and offline-first Room database storage. Designed with MVVM architecture for clean separation of concerns.',
-    proj2_name: 'Device Tracking System',
-    proj2_desc: 'A full-stack device management and tracking system with an admin dashboard, real-time data updates, SQLite persistence, and a companion Android client application.',
-    proj3_name: 'Predictive Analytics Pipeline',
-    proj3_desc: 'An end-to-end ML pipeline for classification tasks — including data preprocessing, feature engineering, model training, cross-validation, and performance evaluation with Scikit-learn.',
-    proj4_name: 'Portfolio Website',
-    proj4_desc: 'This portfolio — built from scratch with pure HTML, CSS, and vanilla JavaScript. Dark/light modes, bilingual support, and full responsiveness without any framework dependencies.',
-    proj5_name: 'Task Manager (Compose)',
-    proj5_desc: 'A Jetpack Compose task management app with local persistence, priority levels, category filtering, and clean material design following modern Android architecture guidelines.',
-    proj6_name: 'Text Classification Model',
-    proj6_desc: 'Natural language processing pipeline for multi-class text classification. Covers tokenization, TF-IDF vectorization, ensemble model comparison, and deployment-ready serialization.',
+    proj1_name: 'Moodverse (AI Mood Journal)',
+    proj1_desc: 'A production Android app utilizing on-device TensorFlow Lite for offline sentiment analysis on journal entries. Built following MVVM, Room, and Hilt architecture guidelines.',
+    
+    proj2_name: 'NovaNote (Notes App)',
+    proj2_desc: 'A fully offline notes app implementing Clean Architecture, MVVM, and Room. Built with swipe-to-delete flows and robust unit testing using JUnit and MockK.',
+    
+    proj3_name: 'Device Tracking System',
+    proj3_desc: 'An Android asset tracking application designed during my internship at Yaşar Bilgi. Implemented role-based workflows, photo confirmation, and reliable Firebase online/offline data sync.',
+    
+    proj4_name: 'Memory Collection Web App',
+    proj4_desc: 'A real-world web application used by actual users to gather multimedia memories. Generates PDF and ZIP exports fully client-side to eliminate backend dependencies.',
+    
+    proj5_name: 'Post-Operative Risk Predictor',
+    proj5_desc: 'A clinical machine learning model compared across algorithms like Decision Trees and Random Forests. Prioritized recall to minimize missed high-risk patient cases.',
+    
+    proj6_name: 'Food Ordering Platform',
+    proj6_desc: 'A restaurant management application featuring a complete administrative CRUD panel, dynamic state management, and optimized rendering using Next.js and TailwindCSS.',
 
-    skills_title:  'Technical Stack',
-    skill_mobile:  'Mobile',
-    skill_web:     'Web',
-    skill_ml:      'Machine Learning',
-    skill_tools:   'Tools & Workflow',
+    skills_title:     'Technical Stack',
+    skill_languages:  'Languages',
+    skill_frameworks: 'Frameworks & Libraries',
+    skill_databases:  'Databases',
+    skill_tools:      'Tools & Workflow',
 
-    contact_title: "Let's Connect",
-    contact_sub:   'Open to roles, collaborations, and interesting technical conversations.',
+    contact_title: 'Let\'s Connect',
+    contact_sub:   'Open to software engineering opportunities, product-focused teams, and innovative technical conversations.',
     contact_email: 'Email',
 
     footer_copy: 'Built with precision. No frameworks harmed.',
@@ -67,52 +76,61 @@ const i18n = {
     nav_skills:   'Yetenekler',
     nav_contact:  'İletişim',
 
-    hero_badge:   'Fırsatlara açığım',
-    hero_sub:     'Ölçeklenebilir ve temiz sistemler geliştirmeye odaklanmış Mobil, Web ve Makine Öğrenmesi geliştirici.',
-    hero_cv:      '↓ CV İndir',
-    scroll_hint:  'kaydır',
+    hero_badge:   'Fırsatlara açık',
+    hero_title:   'Yazılım Mühendisi',
+    hero_sub_1:   'Fikir aşamasından uygulamaya kadar yazılım ürünleri geliştiriyorum.',
+    hero_sub_2:   'Kullanıcı odaklı uygulamalardan akıllı sistemlere kadar ürün geliştirme sürecinin farklı aşamalarında deneyim sahibiyim.',
+    cta_email:    'E-posta',
+    cta_github:   'GitHub',
+    cta_linkedin: 'LinkedIn',
 
-    about_title:  'Çok alanlı mühendis.\nBir temiz kod tabanı bir seferde.',
-    about_p1:     'Mobil, web ve makine öğrenmesi alanlarında güçlü bir temele sahip yazılım geliştiricisiyim. Sistem tasarımı, kod kalitesi ve ölçeklenebilen mimari kararlar üzerinde titizlikle çalışıyorum.',
-    about_p2:     'Çalışmalarım; Kotlin ve Jetpack Compose ile yerel Android geliştirmeyi, frontend ve backend web sistemlerini ve veri odaklı ML pipeline\'larını kapsamaktadır. Her projeye yalnızca bir özellik listesi olarak değil, bir mühendislik problemi olarak yaklaşıyorum.',
+    about_title:  'Ürünler ve Platformlar Arası Yazılım Mühendisliği',
+    about_p1:     'Mobil, web ve veri odaklı sistemlerde güçlü bir temele sahip bir yazılım mühendisim. En büyük tutkum, güçlü arka plan güvenilirliğini sorunsuz kullanıcı arayüzleriyle birleştiren kararlı uygulamalar geliştirmektir.',
+    about_p2:     'Deneyimlerim arasında; Kotlin ve Jetpack Compose kullanarak yayına hazır Android uygulamaları geliştirmek, ölçeklenebilir tam yığın web platformları tasarlamak ve cihaz üzerinde çalışan Yapay Zeka modelleri entegre etmek yer alıyor. Temiz sistem mimarisine, kodun sürdürülebilirliğine ve test süreçlerine odaklanıyorum.',
+    about_p3:     'Karmaşık mühendislik problemlerini pratik ve kullanıcı odaklı yazılım ürünlerine dönüştürmekten keyif alıyorum. Mobil platformlar ile akıllı servislerin kesişimine özel bir ilgi duyuyorum.',
 
-    domain_mobile:      'Mobil Geliştirme',
-    domain_mobile_desc: 'Android · Kotlin · Jetpack Compose · MVVM · Room · Haritalar',
-    domain_web:         'Web Geliştirme',
-    domain_web_desc:    'HTML · CSS · JavaScript · REST API\'lar · Yönetim Sistemleri',
-    domain_ml:          'Makine Öğrenmesi',
-    domain_ml_desc:     'Python · Scikit-learn · Veri Pipeline\'ları · Model Değerlendirme',
+    domain_mobile:      'Mobil Mühendisliği',
+    domain_mobile_desc: 'Jetpack Compose · Clean Architecture · Hilt · Coroutines · TFLite',
+    domain_web:         'Full-Stack Web',
+    domain_web_desc:    'React · Next.js · Firebase · Node.js · REST API\'lar',
+    domain_ml:          'Yapay Zeka ve Veri',
+    domain_ml_desc:     'Python · Scikit-learn · Cihaz Üstü ML · Veri İşleme',
 
-    projects_title: 'Seçili Çalışmalar',
+    projects_title: 'Öne Çıkan Projeler',
     filter_all:     'Tümü',
     filter_mobile:  'Mobil',
     filter_web:     'Web',
     filter_ml:      'ML',
 
-    proj1_name: 'Seyahat Günlüğü Uygulaması',
-    proj1_desc: 'Konum tabanlı girişler, etkileşimli haritalar ve çevrimdışı öncelikli Room veritabanı depolama ile yerel bir Android seyahat günlüğü. Endişelerin temiz ayrımı için MVVM mimarisiyle tasarlandı.',
-    proj2_name: 'Cihaz Takip Sistemi',
-    proj2_desc: 'Yönetici panosu, gerçek zamanlı veri güncellemeleri, SQLite kalıcılığı ve bir Android istemci uygulamasıyla eksiksiz bir cihaz yönetim ve takip sistemi.',
-    proj3_name: 'Tahmine Dayalı Analitik Pipeline',
-    proj3_desc: 'Sınıflandırma görevleri için uçtan uca bir ML pipeline\'ı — veri ön işleme, özellik mühendisliği, model eğitimi, çapraz doğrulama ve Scikit-learn ile performans değerlendirmesi dahil.',
-    proj4_name: 'Portfolyo Web Sitesi',
-    proj4_desc: 'Bu portfolyo — saf HTML, CSS ve vanilla JavaScript ile sıfırdan inşa edildi. Herhangi bir framework bağımlılığı olmadan karanlık/aydınlık modlar, iki dil desteği ve tam duyarlılık.',
-    proj5_name: 'Görev Yöneticisi (Compose)',
-    proj5_desc: 'Modern Android mimari yönergelerini izleyerek yerel kalıcılık, öncelik seviyeleri, kategori filtreleme ve temiz materyal tasarım ile Jetpack Compose görev yönetimi uygulaması.',
-    proj6_name: 'Metin Sınıflandırma Modeli',
-    proj6_desc: 'Çok sınıflı metin sınıflandırma için doğal dil işleme pipeline\'ı. Tokenizasyon, TF-IDF vektörleştirme, topluluk modeli karşılaştırması ve dağıtıma hazır serileştirmeyi kapsar.',
+    proj1_name: 'Moodverse (AI Günlük Uygulaması)',
+    proj1_desc: 'Günlük girişlerinin analizi için TensorFlow Lite ile cihaz üzerinde tamamen çevrimdışı çalışan bir yapay zeka entegrasyonuna sahip Android uygulaması. MVVM, Room ve Hilt mimarisiyle geliştirilmiştir.',
+    
+    proj2_name: 'NovaNote (Not Defteri)',
+    proj2_desc: 'Clean Architecture, MVVM ve Room mimarileri takip edilerek geliştirilmiş, internet gerektirmeyen not uygulaması. Kaydırarak silme onayları ve JUnit/MockK ile yazılmış birim testler içerir.',
+    
+    proj3_name: 'Cihaz Takip Sistemi',
+    proj3_desc: 'Yaşar Bilgi stajım sırasında geliştirilmiş, kurumsal donanım cihazlarının takibini kolaylaştıran Android uygulaması. Rol tabanlı kullanıcı akışları, fotoğraf doğrulama ve Firebase çevrimdışı senkronizasyon içerir.',
+    
+    proj4_name: 'Dijital Anı Defteri (Web)',
+    proj4_desc: 'Gerçek kullanıcılar tarafından kullanılan ve özel günler için multimedya anıları bir araya toplayan canlıda bir web uygulaması. Arka plan yükünü sıfırlamak için istemci tarafında PDF ve ZIP derler.',
+    
+    proj5_name: 'Ameliyat Sonrası Risk Tahmini',
+    proj5_desc: 'Karar Ağaçları ve Rastgele Orman (Random Forest) gibi algoritmaların dengesiz bir klinik veri setinde karşılaştırıldığı makine öğrenimi projesi. Yüksek riskli hastaları atlamamak için duyarlılık (recall) metriğine odaklanılmıştır.',
+    
+    proj6_name: 'Yemek Sipariş ve Yönetim Paneli',
+    proj6_desc: 'Restoran yönetim süreçlerini kolaylaştıran dinamik sepet yönetimi ve kapsamlı yönetici CRUD paneline sahip, Next.js ve TailwindCSS ile optimize edilmiş web uygulaması.',
 
-    skills_title:  'Teknik Yetenek Seti',
-    skill_mobile:  'Mobil',
-    skill_web:     'Web',
-    skill_ml:      'Makine Öğrenmesi',
-    skill_tools:   'Araçlar ve İş Akışı',
+    skills_title:     'Teknik Yetenek Seti',
+    skill_languages:  'Diller',
+    skill_frameworks: 'Çerçeve & Kütüphaneler',
+    skill_databases:  'Veritabanları',
+    skill_tools:      'Araçlar ve İş Akışı',
 
     contact_title: 'İletişime Geç',
-    contact_sub:   'Pozisyonlara, iş birliklerine ve ilginç teknik sohbetlere açığım.',
+    contact_sub:   'Yazılım mühendisliği fırsatlarına, ürün odaklı ekiplere ve yenilikçi teknik sohbetlere açığım.',
     contact_email: 'E-posta',
 
-    footer_copy: 'Titizlikle inşa edildi. Framework kullanılmadı.',
+    footer_copy: 'Titizlikle inşa edildi. Hiçbir framework\'e zarar verilmedi.',
   },
 };
 
@@ -144,8 +162,7 @@ function applyLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key] !== undefined) {
-      // Handle newlines in section titles
-      if (el.tagName === 'H2') {
+      if (el.tagName === 'H2' || el.tagName === 'P') {
         el.innerHTML = dict[key].replace(/\n/g, '<br>');
       } else {
         el.textContent = dict[key];
@@ -190,7 +207,6 @@ filterBtns.forEach(btn => {
     projectCards.forEach(card => {
       const match = filter === 'all' || card.getAttribute('data-category') === filter;
       card.classList.toggle('hidden', !match);
-      // Staggered re-reveal
       if (match) {
         card.style.animation = 'none';
         requestAnimationFrame(() => {
@@ -256,7 +272,6 @@ sections.forEach(s => sectionObserver.observe(s));
   applyTheme(currentTheme);
   applyLang(currentLang);
   addRevealClasses();
-  // Slight delay so initial paint is complete before observing
   requestAnimationFrame(() => {
     requestAnimationFrame(observeAll);
   });
