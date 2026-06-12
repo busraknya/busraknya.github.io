@@ -518,13 +518,24 @@ button { cursor: pointer; font: inherit; border: none; background: none; }
 .contact-item:hover .contact-arrow { color: var(--text); transform: translate(2px, -2px); }
 
 /* ---------- FOOTER ---------- */
-.footer { padding-block: 28px; border-top: 1px solid var(--border); }
+.footer { 
+  padding-block: 32px; 
+  border-top: 1px solid var(--border); 
+}
+
 .footer .container {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column; 
+  align-items: center;   
+  justify-content: center;
+  gap: 6px;              
+  text-align: center;     
+}
+.footer-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: .05em;
 }
 .footer-name { font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); letter-spacing: .05em; }
 .footer-copy { font-size: .75rem; color: var(--text-subtle); }
@@ -548,3 +559,94 @@ button { cursor: pointer; font: inherit; border: none; background: none; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
 :focus-visible { outline: 2px solid color-mix(in srgb, var(--cat-ml) 70%, transparent); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- CONTACT & EXPERIENCE COMBINED ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+.contact-experience, .contact-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-grid-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+
+/* Micro Compact Timeline */
+.compact-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.timeline-date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cat-web);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.timeline-role {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- TECHNICAL DOMAIN DOTS (ABOUT) ---------- */
+.domain-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.dot-mobile { background: var(--cat-mobile); box-shadow: 0 0 8px var(--cat-mobile); }
+.dot-web    { background: var(--cat-web); box-shadow: 0 0 8px var(--cat-web); }
+.dot-ml     { background: var(--cat-ml); box-shadow: 0 0 8px var(--cat-ml); }
+
+/* ---------- CONTACT BRAND ICONS ALIGNMENT ---------- */
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: color var(--dur-fast);
+}
+
+.contact-item:hover .contact-icon {
+  color: var(--text);
+}
