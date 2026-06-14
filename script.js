@@ -13,25 +13,26 @@ const i18n = {
     nav_skills:   'Skills',
     nav_contact:  'Contact',
 
-    hero_badge:   'Available for opportunities',
-    hero_title:   'Software Engineer',
-    hero_sub_1:   'Building software products from idea to implementation.',
-    hero_sub_2:   'Experienced across different stages of product development, from user-facing applications to intelligent systems.',
+    hero_badge: 'Open to new opportunities',
+    hero_title: 'Software Engineer',
+    hero_sub_1: 'I design and build software products from idea to release.',
+    hero_sub_2: 'I like to understand the problem first — then pick the right tool to solve it.',
+
     cta_email:    'Email',
     cta_github:   'GitHub',
     cta_linkedin: 'LinkedIn',
 
-    about_title:  'Computer Engineer & Software Developer',
-    about_p1:     'I am a Computer Engineering graduate working as a Software Engineer, with a strong foundation across mobile, web, and data-driven systems.',
-    about_p2:     'My experience includes building production-ready Android apps using Kotlin and Jetpack Compose, crafting scalable full-stack web platforms, and implementing on-device Machine Learning models. I focus on clean system architecture, code maintainability, and testing.',
-    about_p3:     'I enjoy turning complex engineering problems into practical, user-centric software products, with a keen interest in the intersection of mobile platforms and smart backend systems.',
+    about_title: 'Software Engineer',
+    about_p1: 'I am a Computer Engineering graduate who builds software products end to end. I work mostly with Android and mobile, but I also build web apps and integrate data solutions when the project needs it.',
+    about_p2: 'I care about the full lifecycle: understanding what users actually need, designing a clear architecture, writing code that is easy to test, and improving things after launch.',
+    about_p3: 'For me, good engineering starts with the right question: what problem are we actually solving? The technology follows from that.',
 
-    domain_mobile:      'Mobile Engineering',
-    domain_mobile_desc: 'Jetpack Compose · Clean Architecture · Hilt · Coroutines · TFLite',
-    domain_web:         'Full-Stack Web',
-    domain_web_desc:    'React · Next.js · Firebase · Node.js · REST APIs',
-    domain_ml:          'AI & Data Integration',
-    domain_ml_desc:     'Python · Scikit-learn · On-device ML · Data Processing',
+    domain_mobile:      'Mobile Development',
+    domain_mobile_desc: 'Kotlin · Jetpack Compose · Clean Architecture · MVVM',
+    domain_web:         'Web Development',
+    domain_web_desc:    'React · Next.js · Firebase · REST APIs',
+    domain_ml:          'AI & Data',
+    domain_ml_desc:     'TensorFlow Lite · Scikit-learn · On-device ML',
 
     projects_title: 'Featured Projects',
     filter_all:     'All',
@@ -39,23 +40,23 @@ const i18n = {
     filter_web:     'Web',
     filter_ml:      'ML',
 
-    proj1_name: 'Moodverse (AI Mood Journal)',
-    proj1_desc: 'A production Android app utilizing on-device TensorFlow Lite for offline sentiment analysis on journal entries. Built following MVVM, Room, and Hilt architecture guidelines.',
-    
-    proj2_name: 'NovaNote (Notes App)',
-    proj2_desc: 'A fully offline notes app implementing Clean Architecture, MVVM, and Room. Built with swipe-to-delete flows and robust unit testing using JUnit and MockK.',
-    
-    proj3_name: 'Device Tracking System',
-    proj3_desc: 'An Android asset tracking application designed during my internship at Yaşar Bilgi. Implemented role-based workflows, photo confirmation, and reliable Firebase online/offline data sync.',
-    
+    proj1_name: 'Moodverse — AI Mood Journal',
+    proj1_desc: 'The core constraint was privacy: mood data should never leave the device. I integrated a TensorFlow Lite model to run sentiment analysis fully offline, and built a Jetpack Compose dashboard to visualize mood trends over time.',
+
+    proj2_name: 'NovaNote — Notes App',
+    proj2_desc: 'Losing notes by accident is one of the most frustrating things in a notes app. I added swipe-to-delete confirmation and unsaved-changes warnings to prevent it. Clean Architecture and JUnit/MockK tests keep the code maintainable as it grows.',
+
+    proj3_name: 'Asset Tracking System',
+    proj3_desc: 'The company had no reliable way to track borrowed hardware. I built an Android app with role-based flows for admins and employees, mandatory photo confirmation on each borrowing action, and Firebase sync to keep records consistent even when offline.',
+
     proj4_name: 'Memory Collection Web App',
-    proj4_desc: 'A real-world web application used by actual users to gather multimedia memories. Generates PDF and ZIP exports fully client-side to eliminate backend dependencies.',
-    
+    proj4_desc: 'People needed a private space to collect multimedia messages for special occasions, but server costs were a barrier. I built the app so all PDF and ZIP exports are generated on the client side — no backend needed, no hosting costs.',
+
     proj5_name: 'Post-Operative Risk Predictor',
-    proj5_desc: 'A clinical machine learning model compared across algorithms like Decision Trees and Random Forests. Prioritized recall to minimize missed high-risk patient cases.',
-    
+    proj5_desc: 'On imbalanced clinical datasets, a model can look accurate while still missing the patients who need attention most. I prioritized recall over raw accuracy so high-risk cases are not overlooked.',
+
     proj6_name: 'Food Ordering Platform',
-    proj6_desc: 'A restaurant management application featuring a complete administrative CRUD panel, dynamic state management, and optimized rendering using Next.js and TailwindCSS.',
+    proj6_desc: 'Restaurant staff needed to update the menu in real time without asking a developer every time. I built an admin dashboard with Next.js and React so the team could manage items on their own.',
 
     skills_title:     'Technical Stack',
     skill_languages:  'Languages',
@@ -63,22 +64,22 @@ const i18n = {
     skill_databases:  'Databases',
     skill_tools:      'Tools & Workflow',
 
-    // New keys for combined Contact & Experience Section
-    contact_label_exp:    'Background',
-    contact_title_exp:    'Professional Journey',
-    contact_title:        'Let\'s Connect',
-    contact_sub:          'Open to software engineering opportunities, product-focused teams, and innovative technical conversations.',
+    contact_label_exp:    'Experience',
+    contact_title_exp:    'Professional Experience',
+    contact_title:        'Get in Touch',
+    contact_sub:          'Open to software engineering roles, product-focused teams, and remote opportunities.',
     contact_email:        'Email',
-    contact_email_val:    'Send a direct email',
-    contact_github_val:   'Explore repositories & code',
-    contact_linkedin_val: 'Connect and chat professionally',
+    contact_email_val:    'Send me an email',
+    contact_github_val:   'Browse my projects',
+    contact_linkedin_val: 'Connect with me',
 
-    exp1_role:          'Software Engineer (Independent)',
-    exp1_desc:          'Developing independent mobile apps. Applied Clean Architecture with MVVM, Room, and Hilt, and integrated TensorFlow Lite for fully offline sentiment analysis.',
-    exp2_role:          'Software Developer Intern',
-    exp2_desc:          'Designed and built an Android asset tracking app at Yaşar Bilgi. Implemented role-based workflows, photo verification, and Firebase sync.',
+    exp1_role: 'Independent Software Engineer',
+    exp1_desc: 'I designed, built, and published two Android apps — Moodverse and NovaNote — on CodeCanyon and Codester. I handled everything myself: system architecture, offline-first design, on-device ML integration, unit testing with JUnit and MockK, and release.',
 
-    footer_copy: 'Built with precision. No frameworks harmed.',
+    exp2_role: 'Software Developer Intern',
+    exp2_desc: 'At Yaşar Bilgi, the company had no reliable system for tracking borrowed hardware. I built an Android app with role-based flows, Firebase sync, and photo confirmation — my first experience solving a real business problem end to end.',
+
+    footer_copy: 'Designed and built with care.',
   },
 
   tr: {
@@ -87,25 +88,26 @@ const i18n = {
     nav_skills:   'Yetenekler',
     nav_contact:  'İletişim',
 
-    hero_badge:   'Fırsatlara açık',
-    hero_title:   'Yazılım Mühendisi',
-    hero_sub_1:   'Fikir aşamasından uygulamaya kadar yazılım ürünleri geliştiriyorum.',
-    hero_sub_2:   'Kullanıcı odaklı uygulamalardan akıllı sistemlere kadar ürün geliştirme sürecinin farklı aşamalarında deneyim sahibiyim.',
+    hero_badge: 'Yeni fırsatlara açık',
+    hero_title: 'Yazılım Mühendisi',
+    hero_sub_1: 'Fikir aşamasından yayına kadar yazılım ürünleri tasarlıyor ve geliştiriyorum.',
+    hero_sub_2: 'Önce problemi anlamayı, sonra ona en uygun çözümü seçmeyi tercih ediyorum.',
+
     cta_email:    'E-posta',
     cta_github:   'GitHub',
     cta_linkedin: 'LinkedIn',
 
-    about_title:  'Bilgisayar Mühendisi & Yazılım Geliştirici',
-    about_p1:     'Mobil, web ve veri odaklı sistemlerde güçlü bir temele sahip, yazılım mühendisi olarak çalışan bir Bilgisayar Mühendisliği mezunuyum.',
-    about_p2:     'Deneyimlerim arasında; Kotlin ve Jetpack Compose kullanarak yayına hazır Android uygulamaları geliştirmek, ölçeklenebilir tam yığın web platformları tasarlamak ve cihaz üzerinde çalışan Yapay Zeka modelleri entegre etmek yer alıyor. Temiz sistem mimarisine, kodun sürdürülebilirliğine ve test süreçlerine odaklanıyorum.',
-    about_p3:     'Karmaşık mühendislik problemlerini pratik ve kullanıcı odaklı yazılım ürünlerine dönüştürmekten keyif alıyorum. Mobil platformlar ile akıllı servislerin kesişimine özel bir ilgi duyuyorum.',
+    about_title: 'Yazılım Mühendisi',
+    about_p1: 'Bilgisayar Mühendisliği mezunuyum; yazılım ürünlerini baştan sona kendim geliştiriyorum. Ağırlıklı olarak Android ve mobil üzerine çalışıyorum, ama projenin ihtiyacına göre web uygulamaları da yapıyor, veri çözümleri de entegre ediyorum.',
+    about_p2: 'Sürecin her aşamasını önemsiyorum: kullanıcının gerçekte neye ihtiyacı olduğunu anlamak, temiz bir mimari kurmak, test edilebilir kod yazmak ve yayından sonra iyileştirmeye devam etmek.',
+    about_p3: 'Benim için iyi mühendislik doğru soruyla başlar: aslında hangi problemi çözüyoruz? Teknoloji bunun ardından gelir.',
 
-    domain_mobile:      'Mobil Mühendisliği',
-    domain_mobile_desc: 'Jetpack Compose · Clean Architecture · Hilt · Coroutines · TFLite',
-    domain_web:         'Full-Stack Web',
-    domain_web_desc:    'React · Next.js · Firebase · Node.js · REST API\'lar',
-    domain_ml:          'Yapay Zeka ve Veri',
-    domain_ml_desc:     'Python · Scikit-learn · Cihaz Üstü ML · Veri İşleme',
+    domain_mobile:      'Mobil Geliştirme',
+    domain_mobile_desc: 'Kotlin · Jetpack Compose · Clean Architecture · MVVM',
+    domain_web:         'Web Geliştirme',
+    domain_web_desc:    'React · Next.js · Firebase · REST API\'lar',
+    domain_ml:          'Yapay Zeka & Veri',
+    domain_ml_desc:     'TensorFlow Lite · Scikit-learn · Cihaz Üstü YZ',
 
     projects_title: 'Öne Çıkan Projeler',
     filter_all:     'Tümü',
@@ -113,46 +115,46 @@ const i18n = {
     filter_web:     'Web',
     filter_ml:      'ML',
 
-    proj1_name: 'Moodverse (AI Günlük Uygulaması)',
-    proj1_desc: 'Günlük girişlerinin analizi için TensorFlow Lite ile cihaz üzerinde tamamen çevrimdışı çalışan bir yapay zeka entegrasyonuna sahip Android uygulaması. MVVM, Room ve Hilt mimarisiyle geliştirilmiştir.',
-    
-    proj2_name: 'NovaNote (Not Defteri)',
-    proj2_desc: 'Clean Architecture, MVVM ve Room mimarileri takip edilerek geliştirilmiş, internet gerektirmeyen not uygulaması. Kaydırarak silme onayları ve JUnit/MockK ile yazılmış birim testler içerir.',
-    
-    proj3_name: 'Cihaz Takip Sistemi',
-    proj3_desc: 'Yaşar Bilgi stajım sırasında geliştirilmiş, kurumsal donanım cihazlarının takibini kolaylaştıran Android uygulaması. Rol tabanlı kullanıcı akışları, fotoğraf doğrulama ve Firebase çevrimdışı senkronizasyon içerir.',
-    
-    proj4_name: 'Dijital Anı Defteri (Web)',
-    proj4_desc: 'Gerçek kullanıcılar tarafından kullanılan ve özel günler için multimedya anıları bir araya toplayan canlıda bir web uygulaması. Arka plan yükünü sıfırlamak için istemci tarafında PDF ve ZIP derler.',
-    
+    proj1_name: 'Moodverse — AI Günlük Uygulaması',
+    proj1_desc: 'Asıl kısıt gizlilikteydi: ruh hali verilerinin cihazı terk etmemesi gerekiyordu. TensorFlow Lite modelini tamamen çevrimdışı çalışacak şekilde entegre ettim; Jetpack Compose ile de zaman içindeki duygu değişimlerini gösteren bir analiz paneli yaptım.',
+
+    proj2_name: 'NovaNote — Not Uygulaması',
+    proj2_desc: 'Bir not uygulamasında en can sıkıcı şeylerden biri notları kazara kaybetmek. Bunu önlemek için silme onayı ve kaydedilmemiş değişiklik uyarısı ekledim. Clean Architecture ve JUnit/MockK testleri de kod büyüdükçe yönetilebilir kalmasını sağlıyor.',
+
+    proj3_name: 'Varlık Takip Sistemi',
+    proj3_desc: 'Şirketin ödünç alınan donanımları takip etmek için güvenilir bir sistemi yoktu. Yönetici ve çalışan akışlarını, her ödünç alma işleminde zorunlu fotoğraf doğrulamasını ve çevrimdışıyken bile kayıtların tutarlı kalmasını sağlayan Firebase senkronizasyonunu içeren bir Android uygulaması geliştirdim.',
+
+    proj4_name: 'Dijital Anı Defteri',
+    proj4_desc: 'İnsanlar özel günler için anı ve mesaj toplayabilecekleri özel bir alana ihtiyaç duyuyordu, ama sunucu maliyetleri engel oluyordu. Tüm PDF ve ZIP çıktılarını tamamen istemci tarafında üretecek şekilde tasarladım — ne backend gerekti ne de hosting maliyeti.',
+
     proj5_name: 'Ameliyat Sonrası Risk Tahmini',
-    proj5_desc: 'Karar Ağaçları ve Rastgele Orman (Random Forest) gibi algoritmaların dengesiz bir klinik veri setinde karşılaştırıldığı makine öğrenimi projesi. Yüksek riskli hastaları atlamamak için duyarlılık (recall) metriğine odaklanılmıştır.',
-    
-    proj6_name: 'Yemek Sipariş ve Yönetim Paneli',
-    proj6_desc: 'Restoran yönetim süreçlerini kolaylaştıran dinamik sepet yönetimi ve kapsamlı yönetici CRUD paneline sahip, Next.js ve TailwindCSS ile optimize edilmiş web uygulaması.',
+    proj5_desc: 'Dengesiz klinik veri setlerinde bir model, genel doğruluğu yüksek görünürken en kritik hastaları atlayabilir. Yüksek riskli vakaların gözden kaçmaması için ham doğruluk yerine recall metriğini optimize ettim.',
+
+    proj6_name: 'Yemek Sipariş Platformu',
+    proj6_desc: 'Restoran çalışanlarının her güncelleme için yazılımcıya ihtiyaç duymadan menüyü anlık yönetebilmesi gerekiyordu. Next.js ve React ile ekibin kendi başına yönetebileceği bir admin paneli geliştirdim.',
 
     skills_title:     'Teknik Yetenek Seti',
     skill_languages:  'Diller',
     skill_frameworks: 'Çerçeve & Kütüphaneler',
     skill_databases:  'Veritabanları',
-    skill_tools:      'Araçlar ve İş Akışı',
+    skill_tools:      'Araçlar & İş Akışı',
 
-    // New keys for combined Contact & Experience Section
-    contact_label_exp:    'Özgeçmiş',
-    contact_title_exp:    'Mesleki Yolculuk',
+    contact_label_exp:    'Deneyim',
+    contact_title_exp:    'Mesleki Deneyim',
     contact_title:        'İletişime Geçin',
-    contact_sub:          'Yazılım mühendisliği fırsatlarına, ürün odaklı ekiplere ve yenilikçi teknik sohbetlere açığım.',
+    contact_sub:          'Yazılım mühendisliği rollerine, ürün odaklı ekiplere ve uzaktan çalışma fırsatlarına açığım.',
     contact_email:        'E-posta',
-    contact_email_val:    'Doğrudan e-posta gönderin',
-    contact_github_val:   'Kodları ve projeleri inceleyin',
-    contact_linkedin_val: 'Bağlantı kurun ve iletişime geçin',
+    contact_email_val:    'Bana e-posta gönderin',
+    contact_github_val:   'Projelerimi inceleyin',
+    contact_linkedin_val: 'Bağlantı kurun',
 
-    exp1_role:          'Yazılım Mühendisi (Bağımsız)',
-    exp1_desc:          'Bağımsız mobil uygulamalar geliştiriyorum. Clean Architecture, MVVM, Room ve Hilt kullanarak sürdürülebilir mimariler kurdum ve TensorFlow Lite ile cihaz üzerinde çalışan çevrimdışı duygu analizi modelleri entegre ettim.',
-    exp2_role:          'Yazılım Geliştirici Stajyer',
-    exp2_desc:          'Yaşar Bilgi stajım kapsamında kurumsal cihaz takip uygulaması geliştirdim. Rol tabanlı kullanıcı akışları, fotoğraf doğrulama adımları ve Firebase entegrasyonu uyguladım.',
+    exp1_role: 'Bağımsız Yazılım Mühendisi',
+    exp1_desc: 'Moodverse ve NovaNote adlı iki Android uygulamasını bağımsız olarak tasarlayıp geliştirdim ve CodeCanyon ile Codester\'da yayınladım. Mimari tasarımdan çevrimdışı-öncelikli yapıya, cihaz üstü YZ entegrasyonundan JUnit/MockK testlerine kadar her şeyi kendim yönettim.',
 
-    footer_copy: 'Titizlikle inşa edildi. Hiçbir framework\'e zarar verilmedi.',
+    exp2_role: 'Yazılım Geliştirici Stajyer',
+    exp2_desc: 'Yaşar Bilgi\'de, şirketin ödünç alınan donanımları takip etmek için güvenilir bir sisteme ihtiyacı vardı. Rol tabanlı kullanıcı akışları, Firebase senkronizasyonu ve fotoğraf doğrulaması içeren bir Android uygulaması geliştirdim. Gerçek bir kurumsal problemi baştan sona kodla çözdüğüm ilk deneyimim oldu.',
+
+    footer_copy: 'Özenle tasarlandı ve geliştirildi.',
   },
 };
 
@@ -279,6 +281,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       const id = entry.target.getAttribute('id');
       
+      // 1. Menüdeki aktif linkin rengini günceller
       navLinkEls.forEach(a => {
         a.style.color = a.getAttribute('href') === `#${id}`
           ? 'var(--text)'
@@ -290,7 +293,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
       }
     }
   });
-}, { threshold: 0.4 }); 
+}, { threshold: 0.4 }); // Görünürlük oranı tetikleme hassasiyeti
 
 sections.forEach(s => sectionObserver.observe(s));
 
