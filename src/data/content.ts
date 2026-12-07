@@ -32,7 +32,7 @@ export const projects: Project[] = [
   {
     id: "taskflow-ai",
     category: "web",
-    kind: { en: "Full-stack · Web & Android · In development", tr: "Full-stack · Web & Android · Geliştiriliyor" },
+    kind: { en: "Full-stack · Web & Android · Preparing for launch", tr: "Full-stack · Web & Android · Yayına hazırlanıyor" },
     name: { en: "TaskFlow — Team Task Management", tr: "TaskFlow — Ekip Görev Yönetimi" },
     problem: {
       en: "Once tasks are spread across chats, notes and different tools, small teams lose track of who's doing what and whether it'll be done on time.",
@@ -40,15 +40,15 @@ export const projects: Project[] = [
     },
     approach: {
       en: "There's a Next.js web app, a NestJS backend with Prisma and PostgreSQL, a Kotlin/Compose Android app and a small FastAPI service. JWT login, roles and workspace checks keep each team inside its own data. Every Kanban update carries a version number, so if two people edit the same task, the older change gets rejected instead of quietly overwriting the newer one. Invite emails go through a Redis/BullMQ queue. On Android, status changes made offline are saved in Room, and WorkManager sends them once the connection is back.",
-      tr: "Bir Next.js web uygulaması, Prisma ve PostgreSQL kullanan bir NestJS backend, Kotlin/Compose ile yazılmış bir Android uygulaması ve küçük bir FastAPI servisi var. JWT girişi, roller ve workspace kontrolleri sayesinde her ekip sadece kendi verisini görüyor. Kanban'daki her güncelleme bir sürüm numarası taşıyor; iki kişi aynı görevi değiştirirse eski değişiklik reddediliyor, yenisinin üstüne sessizce yazılmıyor. Davet e-postaları Redis/BullMQ kuyruğundan gidiyor. Android'de internet yokken yapılan durum değişiklikleri Room'a kaydediliyor, bağlantı gelince WorkManager gönderiyor.",
+      tr: "Bir Next.js web uygulaması, Prisma ve PostgreSQL kullanan bir NestJS backend, Kotlin/Compose ile yazılmış bir Android uygulaması ve küçük bir FastAPI servisi var. JWT girişi, roller ve workspace kontrolleri sayesinde her ekip sadece kendi verisini görüyor. Kanban'daki her güncelleme bir sürüm numarası taşıyor, iki kişi aynı görevi değiştirirse eski değişiklik reddediliyor, yenisinin üstüne sessizce yazılmıyor. Davet e-postaları Redis/BullMQ kuyruğundan gidiyor. Android'de internet yokken yapılan durum değişiklikleri Room'a kaydediliyor, bağlantı gelince WorkManager gönderiyor.",
     },
     hardPart: {
-      en: "The first delay-risk model was trained on six made-up examples, and it rated a task that was 30 days overdue as LOW risk. So I took it out. Right now no model ships with the app; it just says a prediction isn't available yet. That stays until a model trained on the team's own task history passes evaluation.",
+      en: "The first delay-risk model was trained on six made-up examples, and it rated a task that was 30 days overdue as LOW risk. So I took it out. Right now no model ships with the app. It just says a prediction isn't available yet. That stays until a model trained on the team's own task history passes evaluation.",
       tr: "İlk gecikme riski modeli elle yazılmış altı örnekle eğitilmişti ve 30 gün gecikmiş bir görevi DÜŞÜK risk olarak gösterdi. Ben de modeli çıkardım. Şu an uygulamada hiç model yok, sadece tahminin henüz hazır olmadığını söylüyor. Ekibin kendi görev geçmişiyle eğitilen bir model testleri geçene kadar da böyle kalacak.",
     },
     result: {
-      en: "Still in progress, and the code is private. I tested the model setup on 9,202 public Jira issues: in 5 projects the model beat the baselines, but the gain was not statistically confirmed, so the quality gate rejected every model. The blueprint repo shows the requirements, architecture, ML work and test results.",
-      tr: "Hâlâ üzerinde çalışıyorum, kod gizli. Model yapısını 9.202 herkese açık Jira kaydıyla test ettim: 5 projede model baseline'ları geçti, ama fark istatistiksel olarak doğrulanmadı, bu yüzden kalite kapısı bütün modelleri reddetti. Blueprint reposunda gereksinimler, mimari, ML çalışması ve test sonuçları var.",
+      en: "The code is private. I tested the model setup on 9,202 public Jira issues. In 5 projects the model beat the baselines. But the gain was not statistically confirmed, so the quality gate rejected every model. The blueprint repo shows the requirements, architecture, ML work and test results.",
+      tr: "Kod gizli. Model yapısını 9.202 herkese açık Jira kaydıyla test ettim. 5 projede model baseline'ları geçti. Ama fark istatistiksel olarak doğrulanmadı, bu yüzden kalite kapısı bütün modelleri reddetti. Blueprint reposunda gereksinimler, mimari, ML çalışması ve test sonuçları var.",
     },
     tags: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Redis", "Kotlin", "FastAPI", "Docker"],
     links: [{ label: { en: "Blueprint (GitHub)", tr: "Blueprint (GitHub)" }, href: `${GH}/taskflow-blueprint` }],
@@ -57,14 +57,18 @@ export const projects: Project[] = [
     id: "moodverse",
     category: "mobile",
     kind: { en: "Mobile & ML", tr: "Mobil & ML" },
-    name: { en: "Moodverse — AI Mood Journal", tr: "Moodverse — AI Günlük Uygulaması" },
+    name: { en: "Moodverse — AI Mood Journal", tr: "Moodverse — Yapay Zeka Destekli Duygu Günlüğü" },
     problem: {
-      en: "Privacy was the main constraint. Mood data should never leave the phone.",
-      tr: "Asıl mesele gizlilikti. Ruh hali verisi telefondan hiç çıkmamalıydı.",
+      en: "People write private things in a mood journal, so the data had to stay on the phone. The app still needed to understand the mood of each entry.",
+      tr: "Duygu günlüğüne insanlar özel şeyler yazıyor, bu yüzden veri telefonda kalmalıydı. Uygulama yine de her kaydın duygusunu anlayabilmeliydi.",
     },
     approach: {
-      en: "I used a pretrained TensorFlow Lite sentiment model that runs completely offline, kept entries on the device with Room, and built a Jetpack Compose dashboard that shows how your mood changes over time.",
-      tr: "Tamamen çevrimdışı çalışan, önceden eğitilmiş bir TensorFlow Lite duygu analizi modeli kullandım. Kayıtları Room ile telefonda tuttum, Jetpack Compose ile de ruh halinin zaman içinde nasıl değiştiğini gösteren bir ekran yaptım.",
+      en: "I used a pretrained TensorFlow Lite sentiment model that runs fully offline and labels each entry as positive, negative or neutral. Entries are stored on the device with Room, and Hilt loads the model only once. The UI is built with Jetpack Compose and MVVM. There is no backend.",
+      tr: "Tamamen çevrimdışı çalışan, önceden eğitilmiş bir TensorFlow Lite duygu analizi modeli kullandım. Model her kaydı olumlu, olumsuz ya da nötr olarak etiketliyor. Kayıtlar Room ile cihazda saklanıyor, Hilt modeli yalnızca bir kez yüklüyor. Arayüzü Jetpack Compose ve MVVM ile geliştirdim, backend yok.",
+    },
+    result: {
+      en: "I designed and built it on my own, and it is published on CodeCanyon. Users can follow their mood in weekly and monthly charts.",
+      tr: "Tek başıma tasarlayıp geliştirdim, CodeCanyon'da yayında. Kullanıcılar ruh hallerini haftalık ve aylık grafiklerle takip edebiliyor.",
     },
     tags: ["Kotlin", "Compose", "TFLite", "Room", "Hilt"],
     images: [
@@ -80,19 +84,19 @@ export const projects: Project[] = [
   {
     id: "ai-screenshot-organizer",
     category: "ml",
-    kind: { en: "Web & ML · AI internship, TNC Group", tr: "Web & ML · Yapay zekâ stajı, TNC Group" },
+    kind: { en: "Web & ML · AI internship, TNC Group", tr: "Web & ML · Yapay zeka stajı, TNC Group" },
     name: { en: "AI Screenshot Organizer", tr: "AI Screenshot Organizer" },
     problem: {
-      en: "Screenshots and saved images pile up, and finding one again is a pain.",
-      tr: "Ekran görüntüleri ve kaydedilen resimler birikip duruyor, sonra aradığını bulmak tam bir dert.",
+      en: "Screenshots and saved images pile up, and it gets hard to find the one you need. The goal was to sort them into folders automatically.",
+      tr: "Ekran görüntüleri ve kaydedilen görseller birikiyor, sonra aranan görseli bulmak zorlaşıyor. Amaç, görselleri otomatik olarak klasörlere ayırmaktı.",
     },
     approach: {
-      en: "I trained an image classifier in PyTorch (MobileNetV2, transfer learning) on a balanced set of 4,500 images from a Kaggle product dataset. It runs behind a FastAPI backend, and the React + TypeScript front end lets you upload a batch, filter by category and download everything as a ZIP.",
-      tr: "PyTorch ile bir görüntü sınıflandırıcı eğittim (MobileNetV2, transfer learning). Kaggle'daki bir ürün veri setinden 4.500 görsellik dengeli bir alt küme kullandım. Model FastAPI arkasında çalışıyor; React + TypeScript arayüzünden toplu yükleme yapıp kategoriye göre filtreleyebiliyor, hepsini ZIP olarak indirebiliyorsun.",
+      en: "I trained an image classifier in PyTorch (MobileNetV2, transfer learning) on a balanced set of 4,500 images from a Kaggle product dataset. The model runs behind a FastAPI backend. In the React + TypeScript interface, users can upload several images, filter them by category and download them as a ZIP.",
+      tr: "PyTorch ile bir görüntü sınıflandırıcı eğittim (MobileNetV2, transfer learning). Kaggle'daki bir ürün veri setinden 4.500 görsellik dengeli bir alt küme kullandım. Modeli FastAPI ile bir API'ye bağladım. React + TypeScript arayüzünde kullanıcı birden fazla görsel yükleyip kategoriye göre filtreleyebiliyor ve hepsini ZIP olarak indirebiliyor.",
     },
     result: {
-      en: "It's a baseline: around 57% validation accuracy, around 66% once the classes are grouped into broader folders. It was trained on product photos, so real screenshots trip it up more. OCR is what I want to try next.",
-      tr: "Şimdilik bir başlangıç sürümü. Doğrulamada yaklaşık %57, sınıflar daha geniş klasörlerde toplanınca yaklaşık %66. Ürün fotoğraflarıyla eğitildiği için gerçek ekran görüntülerinde daha çok yanılıyor. Sırada OCR denemek var.",
+      en: "Validation accuracy is about 57%, and about 66% when classes are grouped into broader folders. This is a baseline. The model was trained on product photos, so it makes more mistakes on real screenshots. The next step is to try OCR.",
+      tr: "Doğrulama doğruluğu yaklaşık %57, sınıflar daha geniş klasörlerde toplandığında yaklaşık %66. Bu bir başlangıç modeli. Ürün fotoğraflarıyla eğitildiği için gerçek ekran görüntülerinde daha çok hata yapıyor. Sıradaki adım OCR denemek.",
     },
     tags: ["React", "TypeScript", "FastAPI", "PyTorch", "MobileNetV2"],
     images: [
@@ -111,12 +115,16 @@ export const projects: Project[] = [
     kind: { en: "Mobile", tr: "Mobil" },
     name: { en: "NovaNote — Notes App", tr: "NovaNote — Not Uygulaması" },
     problem: {
-      en: "Accidentally losing a note is about the most annoying thing a notes app can do to you.",
-      tr: "Bir not uygulamasının yapabileceği en sinir bozucu şey, notunu yanlışlıkla kaybettirmek.",
+      en: "Losing a note by mistake is one of the worst things that can happen in a notes app. The goal was a simple notes app that protects the user's work.",
+      tr: "Bir not uygulamasında olabilecek en kötü şeylerden biri, notun yanlışlıkla kaybolması. Amaç, kullanıcının yazdıklarını koruyan sade bir not uygulamasıydı.",
     },
     approach: {
-      en: "So swipe-to-delete asks for confirmation, and you get a warning if you try to leave with unsaved changes. Clean Architecture and JUnit/MockK tests keep the code manageable as it grows.",
-      tr: "Bu yüzden kaydırarak silerken onay soruluyor, kaydedilmemiş değişiklikle çıkmaya çalışınca da uyarı çıkıyor. Clean Architecture ve JUnit/MockK testleri sayesinde kod büyüse de dağılmıyor.",
+      en: "Swipe-to-delete asks for confirmation, and the app shows a warning before you leave with unsaved changes. I used Clean Architecture and MVVM, and wrote unit tests with JUnit and MockK.",
+      tr: "Kaydırarak silmede onay isteniyor, kaydedilmemiş değişiklikle çıkılmak istendiğinde uyarı veriliyor. Clean Architecture ve MVVM kullandım, JUnit ve MockK ile birim testleri yazdım.",
+    },
+    result: {
+      en: "Published on Codester.",
+      tr: "Codester'da yayında.",
     },
     tags: ["Kotlin", "Clean Architecture", "MVVM", "JUnit", "MockK"],
     links: [{ label: "Codester", href: "https://www.codester.com/items/59527/novanote-android-compose-notepad-app" }],
@@ -132,7 +140,7 @@ export const projects: Project[] = [
     },
     approach: {
       en: "A teammate and I built an Android app in Kotlin (XML views, MVVM, Room, Coroutines). Admins and employees have separate roles, and anyone borrowing a device has to take a photo first. Once the photos had to be shared between users, we added Firebase to sync the data.",
-      tr: "Bir ekip arkadaşımla Kotlin ile bir Android uygulaması yaptık (XML arayüz, MVVM, Room, Coroutines). Yönetici ve çalışan rolleri ayrı; cihaz ödünç alan herkes önce fotoğraf çekmek zorunda. Fotoğraflar kullanıcılar arasında paylaşılmak zorunda kalınca verileri senkronize etmek için Firebase ekledik.",
+      tr: "Bir ekip arkadaşımla Kotlin ile bir Android uygulaması yaptık (XML arayüz, MVVM, Room, Coroutines). Yönetici ve çalışan rolleri ayrı, cihaz ödünç alan herkes önce fotoğraf çekmek zorunda. Fotoğrafların kullanıcılar arasında paylaşılması gerekince verileri senkronize etmek için Firebase ekledik.",
     },
     tags: ["Kotlin", "XML", "MVVM", "Room", "Coroutines", "Firebase"],
   },
@@ -150,8 +158,8 @@ export const projects: Project[] = [
       tr: "React, TypeScript ve Vite ile, Firebase (Firestore, Auth) ve Cloudinary üzerine kurdum, backend'i küçük tuttum. PDF ve ZIP çıktıları doğrudan tarayıcıda jsPDF, html2canvas ve JSZip ile oluşuyor. Yönetici paneline girmek için Firebase girişinin yanında ayrıca gizli bir anahtar gerekiyor.",
     },
     result: {
-      en: "Real people used it. Part of the code stays private because it deals with personal data, and the screenshots use made-up data.",
-      tr: "Gerçek insanlar kullandı. Kişisel veriyle çalıştığı için kodun bir kısmı gizli; ekran görüntülerindeki veriler de uydurma.",
+      en: "Real people used it. Part of the code is private because it handles personal data, and the screenshots use sample data.",
+      tr: "Gerçek kullanıcılar kullandı. Kişisel veriyle çalıştığı için kodun bir kısmı gizli, ekran görüntülerinde örnek veri kullandım.",
     },
     tags: ["React", "TypeScript", "Vite", "Firebase", "Cloudinary"],
     images: [
@@ -164,15 +172,15 @@ export const projects: Project[] = [
   {
     id: "resolve",
     category: "ml",
-    kind: { en: "Machine Learning · AI internship, TNC Group", tr: "Makine Öğrenmesi · Yapay zekâ stajı, TNC Group" },
+    kind: { en: "Machine Learning · AI internship, TNC Group", tr: "Makine Öğrenmesi · Yapay zeka stajı, TNC Group" },
     name: { en: "Resolve — Service Request Time Prediction", tr: "Resolve — Talep Çözüm Süresi Tahmini" },
     problem: {
       en: "How many days does it take for a city service request to get closed?",
       tr: "Belediyeye gelen bir hizmet talebi kaç günde kapanıyor?",
     },
     approach: {
-      en: "I pulled 1,000 closed requests from the City of Melbourne Open Data API and built a scikit-learn pipeline (imputation, one-hot encoding). Then I compared a baseline, linear regression, random forest and a log-transformed linear regression, and put the best one in a small Streamlit app. I left the completion date out on purpose, since it basically gives away the answer.",
-      tr: "City of Melbourne Open Data API'sinden kapanmış 1.000 talep çektim, scikit-learn ile bir pipeline kurdum (eksik değer doldurma, one-hot encoding). Sonra baseline, doğrusal regresyon, random forest ve log dönüşümlü doğrusal regresyonu karşılaştırdım, en iyisini küçük bir Streamlit uygulamasına koydum. Kapanış tarihini bilerek dışarıda bıraktım, çünkü cevabı neredeyse direkt veriyor.",
+      en: "I pulled 1,000 closed requests from the City of Melbourne Open Data API and built a scikit-learn pipeline (imputation, one-hot encoding). Then I compared a baseline, linear regression, random forest and a log-transformed linear regression, and put the best model in a small Streamlit app.",
+      tr: "City of Melbourne Open Data API'sinden kapanmış 1.000 talep çektim ve scikit-learn ile bir pipeline kurdum (eksik değer doldurma, one-hot encoding). Sonra baseline, doğrusal regresyon, random forest ve log dönüşümlü doğrusal regresyonu karşılaştırdım, en iyi modeli küçük bir Streamlit uygulamasına koydum.",
     },
     result: {
       en: "The log-transformed linear regression got an MAE of 9.62 days, against 14.50 for the baseline. R² is still low, so these features only explain part of the picture.",
@@ -191,16 +199,16 @@ export const projects: Project[] = [
     kind: { en: "Data Analysis", tr: "Veri Analizi" },
     name: { en: "Supply Chain Delivery Analysis", tr: "Tedarik Zinciri Teslimat Analizi" },
     problem: {
-      en: "Many orders arrive late. How many, and why: the region, the product category or the shipping mode?",
-      tr: "Siparişlerin çoğu geç geliyor. Ne kadarı, ve neden: bölge mi, ürün kategorisi mi, kargo türü mü?",
+      en: "Many orders arrive late. How many, and why? Is it the region, the product category or the shipping mode?",
+      tr: "Siparişlerin önemli bir kısmı geç teslim ediliyor. Peki ne kadarı, ve neden? Bölge mi, ürün kategorisi mi, kargo türü mü?",
     },
     approach: {
-      en: "I built a reusable KNIME workflow on 180,519 order items from the DataCo dataset (Kaggle). It cleans the data, adds delay columns, compares late rates by shipping mode, region and category, and writes a monthly Excel report with 6 sheets. I removed 7,754 cancelled and suspected fraud orders: they were never delivered but counted as on time, so they made the late rate look lower.",
-      tr: "DataCo veri setindeki (Kaggle) 180.519 sipariş kalemi üzerinde tekrar kullanılabilir bir KNIME workflow'u kurdum. Veriyi temizliyor, gecikme sütunları ekliyor, geç teslimat oranını kargo türü, bölge ve kategoriye göre karşılaştırıyor ve 6 sayfalık aylık bir Excel raporu yazıyor. İptal edilen ve şüpheli 7.754 siparişi çıkardım: hiç teslim edilmemişlerdi ama zamanında sayılıyorlardı, bu da geç teslimat oranını düşük gösteriyordu.",
+      en: "I built a reusable KNIME workflow on 180,519 order items from the DataCo dataset (Kaggle). It cleans the data, adds delay columns, compares late rates by shipping mode, region and category, and writes a monthly Excel report with 6 sheets. I removed 7,754 cancelled and suspected fraud orders. They were never delivered but were counted as on time, so the late rate looked lower.",
+      tr: "DataCo veri setindeki (Kaggle) 180.519 sipariş kalemi üzerinde tekrar kullanılabilir bir KNIME workflow'u kurdum. Veriyi temizliyor, gecikme sütunları ekliyor, geç teslimat oranını kargo türü, bölge ve kategoriye göre karşılaştırıyor ve 6 sayfalık aylık bir Excel raporu yazıyor. İptal edilen ve şüpheli 7.754 siparişi çıkardım. Bu siparişler hiç teslim edilmemişti ama zamanında sayılıyordu, bu da geç teslimat oranını düşük gösteriyordu.",
     },
     result: {
-      en: "57.3% of orders are late. Shipping mode is the main reason, not region. First Class promises 1 day but always takes 2, so 100% of it looks late: the problem is the promise, not the shipping. The data looks simulated, so this is a practice analysis.",
-      tr: "Siparişlerin %57,3'ü geç teslim ediliyor. Asıl sebep bölge değil, kargo türü. First Class 1 gün söz veriyor ama hep 2 gün sürüyor, bu yüzden %100'ü geç görünüyor: sorun kargoda değil, verilen sözde. Veri simüle edilmiş gibi duruyor, yani bu bir alıştırma analizi.",
+      en: "57.3% of orders are late. Shipping mode is the main reason, not region. First Class promises 1 day but always takes 2, so 100% of it looks late. The problem is the promise, not the shipping. The data looks simulated, so this is a practice analysis.",
+      tr: "Siparişlerin %57,3'ü geç teslim ediliyor. Asıl sebep bölge değil, kargo türü. First Class 1 gün söz veriyor ama hep 2 gün sürüyor, bu yüzden %100'ü geç görünüyor. Yani sorun kargoda değil, verilen sözde. Veri simüle edilmiş gibi duruyor, yani bu bir alıştırma analizi.",
     },
     tags: ["KNIME", "Data Cleaning", "Excel", "Data Analysis"],
     images: [
@@ -216,15 +224,15 @@ export const projects: Project[] = [
     name: { en: "Post-Operative Risk Predictor", tr: "Ameliyat Sonrası Risk Tahmini" },
     problem: {
       en: "With imbalanced clinical data, a model can look accurate and still miss the patients who need attention the most.",
-      tr: "Dengesiz klinik verilerde bir model doğru görünüp en çok dikkat gereken hastaları kaçırabiliyor.",
+      tr: "Klinik veride sınıflar dengesiz olunca, model başarılı görünse bile en çok dikkat gereken hastaları kaçırabiliyor.",
     },
     approach: {
-      en: "I compared logistic regression, a depth-limited decision tree and a random forest. I cared more about recall on the risky class than overall accuracy, so high-risk cases wouldn't slip through.",
-      tr: "Lojistik regresyon, derinliği sınırlı bir karar ağacı ve random forest'ı karşılaştırdım. Yüksek riskli vakalar gözden kaçmasın diye genel doğruluktan çok riskli sınıftaki recall'a baktım.",
+      en: "I used a small Kaggle dataset of 88 patients and compared logistic regression, a depth-limited decision tree and a random forest. I focused on recall for the risky class, because missing a risky patient costs more than a false alarm.",
+      tr: "Kaggle'daki 88 hastalık küçük bir veri setini kullandım, lojistik regresyon, derinliği sınırlı bir karar ağacı ve random forest'ı karşılaştırdım. Riskli bir hastayı kaçırmak yanlış alarmdan daha pahalı olduğu için riskli sınıftaki recall'a odaklandım.",
     },
     result: {
-      en: "Random forest gave the most consistent recall on risky cases, and I kept the decision tree because it's easier to explain. The dataset is small, so the results are exploratory, not something to diagnose with.",
-      tr: "Riskli vakalarda en tutarlı recall'u random forest verdi; karar ağacını da açıklaması kolay olduğu için tuttum. Veri seti küçük, o yüzden sonuçlar keşif amaçlı, teşhis için değil.",
+      en: "The random forest (200 trees, depth 4) found 77% of the risky patients in the test set (precision 0.71, F1 0.74), and 85% on average in 5-fold cross-validation. The dataset is very small, so the results are exploratory, not for diagnosis.",
+      tr: "Random forest (200 ağaç, derinlik 4) test setindeki riskli hastaların %77'sini buldu (precision 0,71, F1 0,74), 5 katlı çapraz doğrulamada bu oran ortalama %85. Veri seti çok küçük, bu yüzden sonuçlar keşif amaçlı, teşhis için değil.",
     },
     tags: ["Python", "scikit-learn", "pandas", "Random Forest"],
     links: [{ label: "GitHub", href: `${GH}/postoperative-risk-prediction` }],
@@ -245,18 +253,18 @@ export const experience: Experience[] = [
     period: { en: "2025 – Present", tr: "2025 – Günümüz" },
     role: { en: "Independent Software Developer", tr: "Bağımsız Yazılım Geliştirici" },
     description: {
-      en: "I work on my own ideas from start to finish: I think them through, analyze, research, learn what I need and build them. I published Moodverse on CodeCanyon and NovaNote on Codester, and I work on web, data and AI projects like TaskFlow and AI Screenshot Organizer.",
-      tr: "Kendi fikirlerim üzerinde baştan sona çalışıyorum: düşünüyor, analiz ediyor, araştırıyor, gerekeni öğrenip uyguluyorum. Moodverse'ü CodeCanyon'da, NovaNote'u Codester'da yayınladım. TaskFlow ve AI Screenshot Organizer gibi web, veri ve yapay zekâ projeleri üzerinde çalışıyorum.",
+      en: "I work on my own ideas from start to finish. I think them through, analyze, research, learn what I need and build them. I published Moodverse on CodeCanyon and NovaNote on Codester, and I work on web, data and AI projects like TaskFlow and AI Screenshot Organizer.",
+      tr: "Kendi fikirlerim üzerinde baştan sona çalışıyorum. Fikri düşünüyor, analiz ediyor, araştırıyor, gerekeni öğrenip uyguluyorum. Moodverse'ü CodeCanyon'da, NovaNote'u Codester'da yayınladım. TaskFlow ve AI Screenshot Organizer gibi web, veri ve yapay zeka projeleri üzerinde çalışıyorum.",
     },
   },
   {
     id: "tnc-ai",
     period: { en: "Sep 2026 – Oct 2026", tr: "Eyl 2026 – Eki 2026" },
-    role: { en: "AI Intern", tr: "Yapay Zekâ Stajyeri" },
+    role: { en: "AI Intern", tr: "Yapay Zeka Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I built AI Screenshot Organizer from start to finish: I trained the image model, served it with FastAPI and made the React interface. I also built Resolve, a model that predicts how long a city service request takes. Mentors reviewed each project. In the generative AI part, I wrote structured prompts to create a content set for a software product: a brand voice guide, a 7-day content calendar, a blog post, images, a short video and a voiceover. I checked every piece for copyright and made-up facts.",
-      tr: "Uzaktan. AI Screenshot Organizer'ı baştan sona yaptım: görüntü modelini eğittim, FastAPI ile servis ettim ve React arayüzünü kurdum. Bir belediye hizmet talebinin kaç günde kapanacağını tahmin eden Resolve modelini de geliştirdim. Her projeyi mentorlar inceledi. Üretken yapay zekâ bölümünde, yapılandırılmış promptlarla bir yazılım ürünü için içerik seti hazırladım: marka sesi rehberi, 7 günlük içerik takvimi, blog yazısı, görseller, kısa video ve seslendirme. Her parçayı telif ve uydurma bilgi açısından kontrol ettim.",
+      en: "Remote. I built AI Screenshot Organizer from start to finish. I trained the image model, served it with FastAPI and made the React interface. I also built Resolve, a model that predicts how long a city service request takes. Mentors reviewed each project. In the generative AI part, I wrote structured prompts to create a content set for a software product. It had a brand voice guide, a 7-day content calendar, a blog post, images, a short video and a voiceover. I checked every piece for copyright and made-up facts.",
+      tr: "Uzaktan. AI Screenshot Organizer'ı baştan sona yaptım. Görüntü modelini eğittim, FastAPI ile API'ye bağladım ve React arayüzünü kurdum. Bir belediye hizmet talebinin kaç günde kapanacağını tahmin eden Resolve modelini de geliştirdim. Her projeyi mentorlar inceledi. Üretken yapay zeka bölümünde, yapılandırılmış promptlarla bir yazılım ürünü için içerik seti hazırladım. Bu sette marka sesi rehberi, 7 günlük içerik takvimi, blog yazısı, görseller, kısa video ve seslendirme vardı. Her parçayı telif ve uydurma bilgi açısından kontrol ettim.",
     },
   },
   {
@@ -265,8 +273,8 @@ export const experience: Experience[] = [
     role: { en: "IT Intern", tr: "BT Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I planned the first version of TaskFlow, my own product, as an IT project: 12 weeks in six 2-week Scrum sprints. I picked a matrix organization model, so teams like security, QA and operations can work together on one project, and I wrote down what each of the 9 IT departments does in every SDLC phase. I chose Agile because requirements can change, and microservices so the ML service can grow on its own. I explained all of this in a written report.",
-      tr: "Uzaktan. Kendi ürünüm TaskFlow'un ilk versiyonunu bir BT projesi olarak planladım: 12 hafta, 2 haftalık 6 Scrum sprinti. Güvenlik, QA ve operasyon gibi ekipler aynı projede birlikte çalışabilsin diye matris organizasyon modelini seçtim; 9 BT departmanının her SDLC aşamasında ne yaptığını yazdım. Gereksinimler değişebileceği için Agile'ı, ML servisi bağımsız büyüyebilsin diye mikroservis mimarisini seçtim. Hepsini yazılı bir raporda gerekçelendirdim.",
+      en: "Remote. I planned the first version of TaskFlow, my own product, as an IT project. The plan was 12 weeks, in six 2-week Scrum sprints. I picked a matrix organization model, so teams like security, QA and operations can work together on one project, and I wrote down what each of the 9 IT departments does in every SDLC phase. I chose Agile because requirements can change, and microservices so the ML service can grow on its own. I explained all of this in a written report.",
+      tr: "Uzaktan. Kendi ürünüm TaskFlow'un ilk versiyonunu bir BT projesi olarak planladım. Plan 12 haftaydı, 2 haftalık 6 Scrum sprintinden oluşuyordu. Güvenlik, QA ve operasyon gibi ekipler aynı projede birlikte çalışabilsin diye matris organizasyon modelini seçtim, 9 BT departmanının her SDLC aşamasında ne yaptığını yazdım. Gereksinimler değişebileceği için Agile'ı, ML servisi bağımsız büyüyebilsin diye mikroservis mimarisini seçtim. Hepsini yazılı bir raporda gerekçelendirdim.",
     },
   },
   {
@@ -276,40 +284,19 @@ export const experience: Experience[] = [
     org: "Yaşar Bilgi",
     description: {
       en: "Izmir. A teammate and I built an Android app to track borrowed devices and who's responsible for them, using Kotlin, XML, MVVM, Room and Coroutines. We added user roles and photo confirmation, and when the photos had to be shared between users, we added Firebase to sync the data. We had weekly progress meetings, and I wrote reports to keep track of the work.",
-      tr: "İzmir. Bir ekip arkadaşımla ödünç verilen cihazları ve onlardan kimin sorumlu olduğunu takip eden bir Android uygulaması geliştirdik. Kotlin, XML, MVVM, Room ve Coroutines kullandık; kullanıcı rolleri ve fotoğraflı onay ekledik, fotoğraflar kullanıcılar arasında paylaşılmak zorunda kalınca verileri senkronize etmek için Firebase ekledik. Her hafta ilerleme toplantısı yaptık, ben de işin takibi için raporlar hazırladım.",
+      tr: "İzmir. Bir ekip arkadaşımla ödünç verilen cihazları ve onlardan kimin sorumlu olduğunu takip eden bir Android uygulaması geliştirdik. Kotlin, XML, MVVM, Room ve Coroutines kullandık, kullanıcı rolleri ve fotoğraflı onay ekledik, fotoğrafların kullanıcılar arasında paylaşılması gerekince verileri senkronize etmek için Firebase ekledik. Her hafta ilerleme toplantısı yaptık, ben de işin takibi için raporlar hazırladım.",
     },
   },
 ];
 
-export const domains: { id: string; name: Localized; tech: Localized }[] = [
-  {
-    id: "mobile",
-    name: { en: "Mobile Development", tr: "Mobil Geliştirme" },
-    tech: { en: "Kotlin · Jetpack Compose · Room · Hilt · MVVM", tr: "Kotlin · Jetpack Compose · Room · Hilt · MVVM" },
-  },
-  {
-    id: "web",
-    name: { en: "Web & Backend", tr: "Web & Backend" },
-    tech: { en: "React · Next.js · NestJS · FastAPI · PostgreSQL", tr: "React · Next.js · NestJS · FastAPI · PostgreSQL" },
-  },
-  {
-    id: "ml",
-    name: { en: "AI & Data", tr: "Yapay Zeka & Veri" },
-    tech: { en: "PyTorch · TensorFlow Lite · scikit-learn · pandas", tr: "PyTorch · TensorFlow Lite · scikit-learn · pandas" },
-  },
-];
-
-// Same groups and order as the CV.
-export type SkillGroup = "languages" | "engineering" | "mobile" | "web" | "databases" | "ml" | "tools" | "spoken";
-export const skills: { id: SkillGroup; items: (string | Localized)[] }[] = [
+// Short on purpose: the site is not a copy of the CV.
+export type SkillGroup = "languages" | "mobile" | "web" | "ml" | "tools";
+export const skills: { id: SkillGroup; items: string[] }[] = [
   { id: "languages", items: ["Kotlin", "Java", "Python", "TypeScript", "SQL"] },
-  { id: "engineering", items: ["OOP", "Data Structures & Algorithms", "MVVM", "Clean Architecture", "REST APIs", "Unit Testing"] },
-  { id: "mobile", items: ["Android SDK", "Jetpack Compose", "Coroutines", "Flow", "Room", "Hilt", "Retrofit", "Firebase"] },
-  { id: "web", items: ["React", "Next.js", "Tailwind CSS", "NestJS", "FastAPI", "Node.js"] },
-  { id: "databases", items: ["PostgreSQL", "SQLite", "Firestore", "MongoDB"] },
-  { id: "ml", items: ["AI-Assisted Development", "PyTorch", "TensorFlow Lite", "scikit-learn", "pandas", "NumPy"] },
-  { id: "tools", items: ["Git", "GitHub", "Docker Compose", "KNIME", "Android Studio", "Postman", "Thunder Client", "JUnit", "MockK"] },
-  { id: "spoken", items: [{ en: "Turkish (native)", tr: "Türkçe (ana dil)" }, { en: "English (B1)", tr: "İngilizce (B1)" }] },
+  { id: "mobile", items: ["Jetpack Compose", "Room", "Hilt", "Coroutines", "Firebase"] },
+  { id: "web", items: ["React", "Next.js", "NestJS", "FastAPI", "PostgreSQL"] },
+  { id: "ml", items: ["PyTorch", "scikit-learn", "TensorFlow Lite", "pandas"] },
+  { id: "tools", items: ["Git", "Docker", "Android Studio", "KNIME", "JUnit"] },
 ];
 
 export const education = {

@@ -12,7 +12,6 @@ type Ui = {
   close: string;
   skip: string;
   newTab: string;
-  digitsComment: string;
   next: string;
 };
 type HomeLink = { id: "email" | "linkedin" | "github"; label: string; href: string; external: boolean };
@@ -27,12 +26,11 @@ type Props = {
   ui: Ui;
 };
 type Mode = "idle" | "running" | "open";
-type Code = { phase: "decode" | "type" | "done"; decoded: string; rest: string; typed: string };
+type Code = { phase: "type" | "done"; typed: string };
 
 const PATH = "M160 0C60 40 40 90 150 110S290 150 200 200S40 250 130 300S290 350 200 400S90 450 170 520";
 const bitsOf = (ch: string) =>
   Array.from(new TextEncoder().encode(ch)).map((b) => b.toString(2).padStart(8, "0")).join("");
-const spaced = (bits: string) => bits.match(/.{8}/g)?.join(" ") ?? "";
 const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
 const easeInOut = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,7 +100,7 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
   const [touched, setTouched] = useState(false); // until the first touch, the dots softly invite a click
   const [mode, setMode] = useState<Mode>("idle");
   const [active, setActive] = useState(0);
-  const [code, setCode] = useState<Code>({ phase: "decode", decoded: "", rest: "", typed: "" });
+  const [code, setCode] = useState<Code>({ phase: "type", typed: "" });
   const [stmtChars, setStmtChars] = useState(0);
 
   const slotRef = useRef<HTMLDivElement>(null);
@@ -208,7 +206,7 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
     let shownCount = 0;
     let lastChars = -1;
     const step = (now: number) => {
-      const p = Math.min(1, (now - t0) / 2600);
+      const p = Math.min(1, (now - t0) / 2500);
       const upTo = Math.round(total * easeInOut(p));
       reveal(upTo);
       const count = bits.filter((b) => upTo >= (b.start + b.end) / 2).length;
@@ -252,7 +250,7 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
     }
     setStmtChars(0);
     let n = 0;
-    const perTick = Math.max(1, Math.ceil(full / 75)); // long sentences still finish in about 1.2s
+    const perTick = Math.max(1, Math.ceil(full / 90)); // long sentences finish in about 1.5s
     const id = window.setInterval(() => {
       n = Math.min(full, n + perTick);
       setStmtChars(n);
@@ -284,27 +282,21 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
     };
     raf.current = requestAnimationFrame(step);
 
-    let n = 0;
-    const decode = () => {
-      setCode({ phase: "decode", decoded: b.chars.slice(0, n).join(""), rest: b.charBits.slice(n, n + 3).map(spaced).join(" "), typed: "" });
-      if (n < b.chars.length) {
-        n++;
-        later(decode, 55);
-      } else later(type, 150);
-    };
+    // The line types at a calm pace, then the panel opens.
+    setCode({ phase: "type", typed: "" });
     const line = stages[i].code.line;
     let m = 0;
     const type = () => {
-      setCode({ phase: "type", decoded: stages[i].word, rest: "", typed: line.slice(0, m) });
+      setCode({ phase: "type", typed: line.slice(0, m) });
       if (m < line.length) {
         m++;
-        later(type, 14);
+        later(type, 35);
       } else {
-        setCode({ phase: "done", decoded: stages[i].word, rest: "", typed: line });
-        later(() => finish(i), 450);
+        setCode({ phase: "done", typed: line });
+        later(() => finish(i), 1000);
       }
     };
-    later(decode, 200);
+    later(type, 300);
   }
 
   // On a phone the text sits above the thread. Tapping a word brings the text into view,
@@ -407,24 +399,15 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
             <div>
               <div aria-hidden="true" className="min-h-[7rem] rounded-md border border-line-strong p-4 font-mono text-[13px] leading-7">
                 <span className="text-muted">
-                  {stage.code.comment} {code.phase === "decode" ? ui.digitsComment : stage.code.file}
+                  {stage.code.comment} {stage.code.file}
                 </span>
                 <br />
-                {code.phase === "decode" ? (
-                  <>
-                    <span className="text-lg font-bold">{code.decoded}</span>{" "}
-                    <span className="text-muted">{code.rest}</span>
-                  </>
+                {stage.code.prompt && <span className="text-muted">{stage.code.prompt}</span>}
+                <CodeLine text={code.typed} />
+                {code.phase !== "done" ? (
+                  <span className="caret" />
                 ) : (
-                  <>
-                    {stage.code.prompt && <span className="text-muted">{stage.code.prompt}</span>}
-                    <CodeLine text={code.typed} />
-                    {code.phase !== "done" ? (
-                      <span className="caret" />
-                    ) : (
-                      stage.code.end && <span className="semi-pop inline-block text-[1.6em] leading-none">{stage.code.end}</span>
-                    )}
-                  </>
+                  stage.code.end && <span className="semi-pop inline-block text-[1.6em] leading-none">{stage.code.end}</span>
                 )}
               </div>
               <p className="mt-3 text-xs text-muted">{ui.skip}</p>
@@ -447,28 +430,28 @@ export function Hero({ name, headlineLines, role, intro, links, stages, ui }: Pr
                 </button>
               </div>
               <Typed text={stage.statement} chars={stmtChars} className="mt-1 text-balance font-display text-[1.75rem] leading-tight" />
-              {stage.detail && <p className="reveal-up mt-3 text-sm text-muted" style={delay(450)}>{stage.detail}</p>}
-              <h2 className="reveal-up mt-6 text-sm font-medium" style={delay(650)}>{stage.panelTitle}</h2>
-              <ul className="mt-2 border-t border-line">
+              {stage.detail && <p className="reveal-up mt-3 text-sm text-muted" style={delay(700)}>{stage.detail}</p>}
+              {stage.panelTitle && <h2 className="reveal-up mt-6 text-sm font-medium" style={delay(950)}>{stage.panelTitle}</h2>}
+              <ul className={`${stage.panelTitle ? "mt-2" : "mt-6"} border-t border-line`}>
                 {stage.items.map((it, k) => (
-                  <li key={it.text} className="reveal-up border-b border-line" style={delay(750 + k * 120)}>
+                  <li key={it.text} className="reveal-up border-b border-line" style={delay(1100 + k * 160)}>
                     {it.href ? (
                       <Link href={it.href} className="group block py-3">
-                        <span className="block text-[0.95rem] group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">{it.text}</span>
-                        <span className="mt-1 block font-mono text-xs text-muted transition-colors group-hover:text-fg">
-                          {it.meta} <span aria-hidden="true">→</span>
+                        {it.label && <span className="block font-mono text-xs text-muted">{it.label}</span>}
+                        <span className="mt-1 block text-[0.95rem] group-hover:underline group-hover:decoration-line-strong group-hover:underline-offset-4">
+                          {it.text} <span aria-hidden="true" className="text-muted transition-colors group-hover:text-fg">→</span>
                         </span>
                       </Link>
                     ) : (
                       <span className="block py-3">
-                        <span className="block text-[0.95rem]">{it.text}</span>
-                        {it.meta && <span className="mt-1 block font-mono text-xs text-muted">{it.meta}</span>}
+                        {it.label && <span className="block font-mono text-xs text-muted">{it.label}</span>}
+                        <span className="mt-1 block text-[0.95rem]">{it.text}</span>
                       </span>
                     )}
                   </li>
                 ))}
               </ul>
-              <div className="reveal-up mt-5 flex flex-wrap items-center justify-between gap-4 text-sm" style={delay(850 + stage.items.length * 120)}>
+              <div className="reveal-up mt-5 flex flex-wrap items-center justify-between gap-4 text-sm" style={delay(1200 + stage.items.length * 160)}>
                 {stage.link ? (
                   <Link href={stage.link.href} className="underline decoration-line-strong underline-offset-4 hover:text-muted">
                     {stage.link.label} <span aria-hidden="true">→</span>

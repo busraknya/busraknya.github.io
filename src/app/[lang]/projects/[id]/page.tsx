@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </header>
 
       {project.images && project.images.length > 0 && (
-        <ul className="mb-12 flex gap-4 overflow-x-auto pb-2">
+        <ul className="relative mb-12 flex gap-4 overflow-x-auto pb-2">
           {project.images.map((img) => (
             <li key={img.src} className="flex-none">
               <a href={`${basePath}${img.src}`} target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-85">
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   src={`${basePath}${img.src}`}
                   alt={img.alt[l]}
                   loading="lazy"
-                  className={`${phone ? "h-[26rem]" : "h-64 sm:h-80"} w-auto rounded-md border border-line`}
+                  className={`${phone ? "h-80 sm:h-[26rem]" : "h-56 sm:h-80"} w-auto rounded-md border border-line`}
                 />
                 <span className="sr-only"> ({t.a11y.opensInNewTab})</span>
               </a>
@@ -114,20 +114,20 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </ul>
 
       {(prev || next) && (
-        <nav aria-label="Previous and next project" className="mt-16 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-2">
+        <nav aria-label="Previous and next project" className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-6 sm:mt-16 sm:gap-6 sm:pt-8">
           <div>
             {prev && (
               <Link href={`/${l}/projects/${prev.id}/`} className="group block">
                 <span className="font-mono text-xs text-muted">{t.projects.previous}</span>
-                <span className="mt-1 block font-display text-2xl group-hover:underline group-hover:underline-offset-4">{prev.name[l]}</span>
+                <span className="mt-1 block font-display text-base leading-snug group-hover:underline group-hover:underline-offset-4 sm:text-2xl">{prev.name[l].split(" — ")[0]}</span>
               </Link>
             )}
           </div>
-          <div className="sm:text-right">
+          <div className="text-right">
             {next && (
               <Link href={`/${l}/projects/${next.id}/`} className="group block">
                 <span className="font-mono text-xs text-muted">{t.projects.next}</span>
-                <span className="mt-1 block font-display text-2xl group-hover:underline group-hover:underline-offset-4">{next.name[l]}</span>
+                <span className="mt-1 block font-display text-base leading-snug group-hover:underline group-hover:underline-offset-4 sm:text-2xl">{next.name[l].split(" — ")[0]}</span>
               </Link>
             )}
           </div>

@@ -16,7 +16,7 @@ draft: true
   Bu tür yorum blokları sitede hiç görünmez, kendine not bırakmak için kullanabilirsin.
 -->
 
-Güncel yapay zekâ teknolojilerini takip etmeyi seviyorum, ama bir modeli okumakla onu kendi makinende çalıştırmak arasında büyük fark var. Bu seri, eski bir bilgisayarı adım adım bir home lab'a çevirirken aldığım notlar. Her bölümde bir şey ekleyip ne öğrendiğimi yazacağım.
+Güncel yapay zeka teknolojilerini takip etmeyi seviyorum, ama bir modeli okumakla onu kendi makinende çalıştırmak arasında büyük fark var. Bu seri, eski bir bilgisayarı adım adım bir home lab'a çevirirken aldığım notlar. Her bölümde bir şey ekleyip ne öğrendiğimi yazacağım.
 
 ## Başlangıç noktası
 
