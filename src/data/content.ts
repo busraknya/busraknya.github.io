@@ -131,8 +131,8 @@ export const projects: Project[] = [
       tr: "Şirkette ödünç verilen cihazları ve onlardan kimin sorumlu olduğunu takip etmenin güvenilir bir yolu yoktu.",
     },
     approach: {
-      en: "A teammate and I built an Android app in Kotlin (XML views, MVVM, Room, Coroutines). Admins and employees have separate roles, and anyone borrowing a device has to take a photo first. Firebase keeps the photos available online.",
-      tr: "Bir ekip arkadaşımla Kotlin ile bir Android uygulaması yaptık (XML arayüz, MVVM, Room, Coroutines). Yönetici ve çalışan rolleri ayrı; cihaz ödünç alan herkes önce fotoğraf çekmek zorunda. Fotoğraflara çevrimiçi erişim için Firebase kullandık.",
+      en: "A teammate and I built an Android app in Kotlin (XML views, MVVM, Room, Coroutines). Admins and employees have separate roles, and anyone borrowing a device has to take a photo first. Once the photos had to be shared between users, we added Firebase to sync the data.",
+      tr: "Bir ekip arkadaşımla Kotlin ile bir Android uygulaması yaptık (XML arayüz, MVVM, Room, Coroutines). Yönetici ve çalışan rolleri ayrı; cihaz ödünç alan herkes önce fotoğraf çekmek zorunda. Fotoğraflar kullanıcılar arasında paylaşılmak zorunda kalınca verileri senkronize etmek için Firebase ekledik.",
     },
     tags: ["Kotlin", "XML", "MVVM", "Room", "Coroutines", "Firebase"],
   },
@@ -255,8 +255,8 @@ export const experience: Experience[] = [
     role: { en: "AI Intern", tr: "Yapay Zekâ Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I built AI Screenshot Organizer from start to finish: I trained the image model, served it with FastAPI and made the React interface. I also built Resolve, a model that predicts how long a city service request takes. Mentors reviewed each project. In the generative AI part, I wrote structured prompts to create a content set for TaskFlow: a brand voice guide, a 7-day content calendar, a blog post, images, a short video and a voiceover. I checked every piece for copyright and made-up facts.",
-      tr: "Uzaktan. AI Screenshot Organizer'ı baştan sona yaptım: görüntü modelini eğittim, FastAPI ile servis ettim ve React arayüzünü kurdum. Bir belediye hizmet talebinin kaç günde kapanacağını tahmin eden Resolve modelini de geliştirdim. Her projeyi mentorlar inceledi. Üretken yapay zekâ bölümünde, yapılandırılmış promptlarla TaskFlow için bir içerik seti hazırladım: marka sesi rehberi, 7 günlük içerik takvimi, blog yazısı, görseller, kısa video ve seslendirme. Her parçayı telif ve uydurma bilgi açısından kontrol ettim.",
+      en: "Remote. I built AI Screenshot Organizer from start to finish: I trained the image model, served it with FastAPI and made the React interface. I also built Resolve, a model that predicts how long a city service request takes. Mentors reviewed each project. In the generative AI part, I wrote structured prompts to create a content set for a software product: a brand voice guide, a 7-day content calendar, a blog post, images, a short video and a voiceover. I checked every piece for copyright and made-up facts.",
+      tr: "Uzaktan. AI Screenshot Organizer'ı baştan sona yaptım: görüntü modelini eğittim, FastAPI ile servis ettim ve React arayüzünü kurdum. Bir belediye hizmet talebinin kaç günde kapanacağını tahmin eden Resolve modelini de geliştirdim. Her projeyi mentorlar inceledi. Üretken yapay zekâ bölümünde, yapılandırılmış promptlarla bir yazılım ürünü için içerik seti hazırladım: marka sesi rehberi, 7 günlük içerik takvimi, blog yazısı, görseller, kısa video ve seslendirme. Her parçayı telif ve uydurma bilgi açısından kontrol ettim.",
     },
   },
   {
@@ -265,18 +265,18 @@ export const experience: Experience[] = [
     role: { en: "IT Intern", tr: "BT Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I planned TaskFlow as an IT project: 12 weeks in six 2-week Scrum sprints. I picked a matrix organization model, so teams like security, QA and operations can work together on one project, and I wrote down what each of the 9 IT departments does in every SDLC phase. I chose Agile because requirements can change, and microservices so the ML service can grow on its own. I explained all of this in a written report.",
-      tr: "Uzaktan. TaskFlow'u bir BT projesi olarak planladım: 12 hafta, 2 haftalık 6 Scrum sprinti. Güvenlik, QA ve operasyon gibi ekipler aynı projede birlikte çalışabilsin diye matris organizasyon modelini seçtim; 9 BT departmanının her SDLC aşamasında ne yaptığını yazdım. Gereksinimler değişebileceği için Agile'ı, ML servisi bağımsız büyüyebilsin diye mikroservis mimarisini seçtim. Hepsini yazılı bir raporda gerekçelendirdim.",
+      en: "Remote. I planned the first version of TaskFlow, my own product, as an IT project: 12 weeks in six 2-week Scrum sprints. I picked a matrix organization model, so teams like security, QA and operations can work together on one project, and I wrote down what each of the 9 IT departments does in every SDLC phase. I chose Agile because requirements can change, and microservices so the ML service can grow on its own. I explained all of this in a written report.",
+      tr: "Uzaktan. Kendi ürünüm TaskFlow'un ilk versiyonunu bir BT projesi olarak planladım: 12 hafta, 2 haftalık 6 Scrum sprinti. Güvenlik, QA ve operasyon gibi ekipler aynı projede birlikte çalışabilsin diye matris organizasyon modelini seçtim; 9 BT departmanının her SDLC aşamasında ne yaptığını yazdım. Gereksinimler değişebileceği için Agile'ı, ML servisi bağımsız büyüyebilsin diye mikroservis mimarisini seçtim. Hepsini yazılı bir raporda gerekçelendirdim.",
     },
   },
   {
     id: "yasar-bilgi",
     period: { en: "Aug 2024 – Oct 2024", tr: "Ağu 2024 – Eki 2024" },
-    role: { en: "Software Developer Intern", tr: "Yazılım Geliştirici Stajyer" },
+    role: { en: "Software Engineer Intern", tr: "Yazılım Mühendisi Stajyer" },
     org: "Yaşar Bilgi",
     description: {
-      en: "Izmir. A teammate and I built an Android app to track borrowed devices and who's responsible for them, using Kotlin, XML, MVVM, Room and Coroutines. Firebase handled online access to photos, and we added user roles and photo confirmation. We had weekly progress meetings, and I wrote reports to keep track of the work.",
-      tr: "İzmir. Bir ekip arkadaşımla ödünç verilen cihazları ve onlardan kimin sorumlu olduğunu takip eden bir Android uygulaması geliştirdik. Kotlin, XML, MVVM, Room ve Coroutines kullandık; fotoğraflara çevrimiçi erişimi Firebase'le sağladık, kullanıcı rolleri ve fotoğraflı onay ekledik. Her hafta ilerleme toplantısı yaptık, ben de işin takibi için raporlar hazırladım.",
+      en: "Izmir. A teammate and I built an Android app to track borrowed devices and who's responsible for them, using Kotlin, XML, MVVM, Room and Coroutines. We added user roles and photo confirmation, and when the photos had to be shared between users, we added Firebase to sync the data. We had weekly progress meetings, and I wrote reports to keep track of the work.",
+      tr: "İzmir. Bir ekip arkadaşımla ödünç verilen cihazları ve onlardan kimin sorumlu olduğunu takip eden bir Android uygulaması geliştirdik. Kotlin, XML, MVVM, Room ve Coroutines kullandık; kullanıcı rolleri ve fotoğraflı onay ekledik, fotoğraflar kullanıcılar arasında paylaşılmak zorunda kalınca verileri senkronize etmek için Firebase ekledik. Her hafta ilerleme toplantısı yaptık, ben de işin takibi için raporlar hazırladım.",
     },
   },
 ];
