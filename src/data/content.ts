@@ -33,7 +33,7 @@ export const projects: Project[] = [
     id: "taskflow-ai",
     category: "web",
     kind: { en: "Full-stack · Web & Android · In development", tr: "Full-stack · Web & Android · Geliştiriliyor" },
-    name: { en: "TaskFlow AI — Team Task Management", tr: "TaskFlow AI — Ekip Görev Yönetimi" },
+    name: { en: "TaskFlow — Team Task Management", tr: "TaskFlow — Ekip Görev Yönetimi" },
     problem: {
       en: "Once tasks are spread across chats, notes and different tools, small teams lose track of who's doing what and whether it'll be done on time.",
       tr: "Görevler mesajlara, notlara, farklı araçlara dağılınca küçük ekipler kimin neyle uğraştığını, işin zamanında bitip bitmeyeceğini takip edemiyor.",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
   {
     id: "ai-screenshot-organizer",
     category: "ml",
-    kind: "Web & ML",
+    kind: { en: "Web & ML · AI internship, TNC Group", tr: "Web & ML · Yapay zekâ stajı, TNC Group" },
     name: { en: "AI Screenshot Organizer", tr: "AI Screenshot Organizer" },
     problem: {
       en: "Screenshots and saved images pile up, and finding one again is a pain.",
@@ -164,7 +164,7 @@ export const projects: Project[] = [
   {
     id: "resolve",
     category: "ml",
-    kind: { en: "Machine Learning", tr: "Makine Öğrenmesi" },
+    kind: { en: "Machine Learning · AI internship, TNC Group", tr: "Makine Öğrenmesi · Yapay zekâ stajı, TNC Group" },
     name: { en: "Resolve — Service Request Time Prediction", tr: "Resolve — Talep Çözüm Süresi Tahmini" },
     problem: {
       en: "How many days does it take for a city service request to get closed?",
@@ -245,8 +245,8 @@ export const experience: Experience[] = [
     period: { en: "2025 – Present", tr: "2025 – Günümüz" },
     role: { en: "Independent Software Developer", tr: "Bağımsız Yazılım Geliştirici" },
     description: {
-      en: "I work on my own ideas from start to finish: I think them through, analyze, research, learn what I need and build them. I published Moodverse on CodeCanyon and NovaNote on Codester, and I work on web, data and AI projects like TaskFlow AI and AI Screenshot Organizer.",
-      tr: "Kendi fikirlerim üzerinde baştan sona çalışıyorum: düşünüyor, analiz ediyor, araştırıyor, gerekeni öğrenip uyguluyorum. Moodverse'ü CodeCanyon'da, NovaNote'u Codester'da yayınladım. TaskFlow AI ve AI Screenshot Organizer gibi web, veri ve yapay zekâ projeleri üzerinde çalışıyorum.",
+      en: "I work on my own ideas from start to finish: I think them through, analyze, research, learn what I need and build them. I published Moodverse on CodeCanyon and NovaNote on Codester, and I work on web, data and AI projects like TaskFlow and AI Screenshot Organizer.",
+      tr: "Kendi fikirlerim üzerinde baştan sona çalışıyorum: düşünüyor, analiz ediyor, araştırıyor, gerekeni öğrenip uyguluyorum. Moodverse'ü CodeCanyon'da, NovaNote'u Codester'da yayınladım. TaskFlow ve AI Screenshot Organizer gibi web, veri ve yapay zekâ projeleri üzerinde çalışıyorum.",
     },
   },
   {
@@ -255,8 +255,8 @@ export const experience: Experience[] = [
     role: { en: "AI Intern", tr: "Yapay Zekâ Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I worked on individual projects reviewed by mentors, using Python, web development and machine learning. I also used AI tools to make text, image, audio and video content for TaskFlow AI.",
-      tr: "Uzaktan. Mentorların incelediği bireysel projelerde Python, web geliştirme ve makine öğrenmesi üzerine çalıştım. TaskFlow AI için yapay zekâ araçlarıyla metin, görsel, ses ve video içerik de hazırladım.",
+      en: "Remote. I built AI Screenshot Organizer from start to finish: I trained the image model, served it with FastAPI and made the React interface. I also built Resolve, a model that predicts how long a city service request takes. Mentors reviewed each project. In the generative AI part, I wrote structured prompts to create a content set for TaskFlow: a brand voice guide, a 7-day content calendar, a blog post, images, a short video and a voiceover. I checked every piece for copyright and made-up facts.",
+      tr: "Uzaktan. AI Screenshot Organizer'ı baştan sona yaptım: görüntü modelini eğittim, FastAPI ile servis ettim ve React arayüzünü kurdum. Bir belediye hizmet talebinin kaç günde kapanacağını tahmin eden Resolve modelini de geliştirdim. Her projeyi mentorlar inceledi. Üretken yapay zekâ bölümünde, yapılandırılmış promptlarla TaskFlow için bir içerik seti hazırladım: marka sesi rehberi, 7 günlük içerik takvimi, blog yazısı, görseller, kısa video ve seslendirme. Her parçayı telif ve uydurma bilgi açısından kontrol ettim.",
     },
   },
   {
@@ -265,8 +265,8 @@ export const experience: Experience[] = [
     role: { en: "IT Intern", tr: "BT Stajyeri" },
     org: "TNC Group",
     description: {
-      en: "Remote. I planned a software project by looking at how IT departments work, what roles a team needs and what the project required. Then I wrote a report on the SDLC, team structure, development methods and architecture choices, using TaskFlow AI as the example.",
-      tr: "Uzaktan. BT departmanlarının nasıl işlediğine, ekipte hangi rollerin gerektiğine ve projenin ihtiyaçlarına bakarak bir yazılım projesi planladım. Ardından TaskFlow AI'ı örnek alarak SDLC, ekip yapısı, geliştirme yöntemleri ve mimari tercihler üzerine bir rapor yazdım.",
+      en: "Remote. I planned TaskFlow as an IT project: 12 weeks in six 2-week Scrum sprints. I picked a matrix organization model, so teams like security, QA and operations can work together on one project, and I wrote down what each of the 9 IT departments does in every SDLC phase. I chose Agile because requirements can change, and microservices so the ML service can grow on its own. I explained all of this in a written report.",
+      tr: "Uzaktan. TaskFlow'u bir BT projesi olarak planladım: 12 hafta, 2 haftalık 6 Scrum sprinti. Güvenlik, QA ve operasyon gibi ekipler aynı projede birlikte çalışabilsin diye matris organizasyon modelini seçtim; 9 BT departmanının her SDLC aşamasında ne yaptığını yazdım. Gereksinimler değişebileceği için Agile'ı, ML servisi bağımsız büyüyebilsin diye mikroservis mimarisini seçtim. Hepsini yazılı bir raporda gerekçelendirdim.",
     },
   },
   {
